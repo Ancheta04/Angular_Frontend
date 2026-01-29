@@ -1,0 +1,33 @@
+<div class="chatbot-container">
+  <div class="chat-header">
+    Gemini Chatbot
+  </div>
+
+  <div class="chat-body" #chatBody>
+    <div
+      *ngFor="let msg of messages"
+      class="message"
+      [class.user]="msg.sender === 'user'"
+      [class.bot]="msg.sender === 'bot'"
+    >
+      {{ msg.text }}
+    </div>
+
+    <div *ngIf="isLoading" class="message bot">
+      Typing...
+    </div>
+  </div>
+
+  <div class="chat-footer">
+    <input
+      type="text"
+      [(ngModel)]="userMessage"
+      placeholder="Type your message..."
+      (keyup.enter)="sendMessage()"
+      [disabled]="isLoading"
+    />
+    <button (click)="sendMessage()" [disabled]="isLoading">
+      Send
+    </button>
+  </div>
+</div>
